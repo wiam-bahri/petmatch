@@ -67,3 +67,6 @@ SQLite est utilisée par défaut en local. `DATABASE_URL` permet de connecter Po
 ```bash
 pytest
 ```
+
+## Contact
+Questions ou problèmes : petmatch.algeria@gmail.com

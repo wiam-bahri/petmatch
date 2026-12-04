@@ -1,6 +1,7 @@
 import { useLang } from '../i18n/LangContext.jsx'
 
-const INSTAGRAM_URL = 'https://www.instagram.com/wiam.dev/'
+const CONTACT_EMAIL = 'petmatch.algeria@gmail.com'
+const MAILTO_URL = `mailto:${CONTACT_EMAIL}`
 
 /* Icônes SVG simples (style trait), même principe que components/Icons.jsx : aucune dépendance ajoutée. */
 function Svg({ children, className = 'h-6 w-6' }) {
@@ -19,12 +20,11 @@ const ICONS = {
 }
 const BADGE = { adoption: 'bg-bubble', problem: 'bg-tang', support: 'bg-sky', feedback: 'bg-sun', other: 'bg-mint' }
 
-function Instagram({ className = 'h-8 w-8' }) {
+function Mail({ className = 'h-8 w-8' }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" />
+      <rect x="3" y="5" width="18" height="14" rx="3" />
+      <path d="M3.5 7.5 12 13l8.5-5.5" />
     </svg>
   )
 }
@@ -59,19 +59,17 @@ export default function Contact() {
 
         <article className="h-fit rounded-[36px] bg-sun p-7 text-grape-night shadow-lg transition hover:-translate-y-1 hover:shadow-xl">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-grape-night text-sun">
-            <Instagram className="h-9 w-9" />
+            <Mail className="h-9 w-9" />
           </span>
           <h2 className="title mt-4 text-3xl">{c.devTitle}</h2>
-          <p className="mt-1 font-baloo text-xl font-bold text-tang">@wiam.dev</p>
+          <p className="mt-1 break-all font-baloo text-xl font-bold text-tang">{CONTACT_EMAIL}</p>
           <p className="desc mt-3 text-grape-night/85">{c.devText}</p>
           <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${c.btn} (${c.newTab})`}
+            href={MAILTO_URL}
+            aria-label={`${c.btn} (${CONTACT_EMAIL})`}
             className="btn mt-6 w-full gap-2 hover:-translate-y-0.5"
           >
-            <Instagram className="h-5 w-5" />
+            <Mail className="h-5 w-5" />
             {c.btn}
           </a>
         </article>

@@ -2,6 +2,8 @@
 
 **PetMatch Algeria** est une plateforme web qui aide les personnes souhaitant adopter un animal à découvrir des animaux disponibles et à identifier ceux qui correspondent le mieux à leur mode de vie. Le projet combine un catalogue d'animaux, un formulaire de matching alimenté par un modèle, des fiches détaillées, des commentaires communautaires et une interface multilingue.
 
+**Contact :** [petmatch.algeria@gmail.com](mailto:petmatch.algeria@gmail.com)
+
 > Le matching est un outil d'aide à la décision : les besoins réels d'un animal doivent toujours être confirmés auprès de l'association, du refuge ou d'un professionnel compétent.
 
 ## Fonctionnalités
@@ -11,6 +13,7 @@
 - **Matching** : questionnaire sur le logement, la présence à la maison, le budget, l'expérience, les enfants et les préférences; résultats classés avec un score et des explications.
 - **Fiches animaux** : informations et commentaires associés à chaque animal.
 - **Avis de la communauté** : commentaires généraux et commentaires sur les animaux, avec contrôle anti-spam et modération configurable.
+- **Page Contact** : catégories de demandes (adoption, signalement d'un problème, support technique, avis et suggestions, autres) et contact direct par e-mail à `petmatch.algeria@gmail.com`.
 - **Multilingue** : anglais, français et arabe; l'affichage arabe prend en charge RTL.
 - **Administration API** : routes protégées par une clé pour gérer les commentaires et le catalogue.
 - **Fallback frontend** : des données et un score de démonstration sont utilisés lorsque certaines requêtes API échouent; les commentaires, eux, ne sont pas simulés.
@@ -135,7 +138,7 @@ pytest            # lancer les tests backend depuis backend/
 | `/matching` | Questionnaire de profil et recommandations personnalisées |
 | `/avis` | Avis/commentaires généraux de la communauté |
 | `/credits` | Crédits des photos et sources |
-| `/contact` | Page de contact |
+| `/contact` | Page de contact : types de demandes et envoi d'un e-mail à `petmatch.algeria@gmail.com` |
 
 ## API
 
@@ -239,6 +242,17 @@ Le dossier `frontend/` peut être déployé séparément, mais il faut vérifier
 - Les profils envoyés au matching sont enregistrés par l'API pour le fonctionnement de l'historique/admin; les endpoints de consultation sont protégés.
 - Les adresses IP sont hashées pour le mécanisme de limitation des commentaires; définissez `IP_SALT` en production.
 - Vérifiez les licences et les crédits des images avant réutilisation ou redistribution.
+
+## Contact
+
+Pour toute question sur l'adoption, un problème rencontré sur le site, une information incorrecte, un besoin d'aide technique ou une suggestion d'amélioration, écrivez-nous par e-mail :
+
+📧 **[petmatch.algeria@gmail.com](mailto:petmatch.algeria@gmail.com)**
+
+Le bouton « Envoyer un e-mail » de la page `/contact` ouvre directement l'application de messagerie du visiteur avec cette adresse. Pour la modifier, éditez la constante `CONTACT_EMAIL` dans `frontend/src/pages/Contact.jsx` (les textes de la page se trouvent dans `frontend/src/i18n/translations.js`, clé `contact`).
+
+- English: for adoption questions, bug reports or feedback, email us at petmatch.algeria@gmail.com.
+- العربية: للاستفسارات حول التبني أو الإبلاغ عن مشكلة أو تقديم اقتراح، راسلنا على petmatch.algeria@gmail.com.
 
 ## Licence et crédits
 
